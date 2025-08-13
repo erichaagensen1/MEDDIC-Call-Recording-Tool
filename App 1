@@ -1,0 +1,62 @@
+import streamlit as st
+import re
+
+st.set_page_config(page_title="MEDDICC Deal Note Generator", layout="wide")
+
+st.title("📋 MEDDICC Deal Note Generator")
+st.write("Paste your call transcript below and get structured MEDDICC notes ready for CRM copy-paste.")
+
+# Input box for transcript
+transcript = st.text_area("Call Transcript", height=300, placeholder="Paste transcript here...")
+
+# Function to extract based on keyword prompts
+def extract_field(prompt, text):
+    pattern = re.compile(rf"{prompt}[^\n\r]*", re.IGNORECASE)
+    match = pattern.search(text)
+    return match.group(0) if match else "[Not found]"
+
+if st.button("Generate MEDDICC Notes"):
+    if not transcript.strip():
+        st.warning("Please paste a transcript first.")
+    else:
+        st.subheader("Generated MEDDICC Notes")
+
+        output = f"""MEDDICC
+Copy and paste from GPT transcript analyser, update as deal progresses.
+
+Metrics
+Annual supply spend: [value extracted from transcript]
+Average supply spend in their area: [value extracted from transcript]
+
+Economic Buyer
+Name of Economic Buyer: [value]
+Evidence they are the EB: [value]
+
+Decision-Making-Criteria
+Trust strategy goals the Zen partnership contributes to: [value]
+Objections they’ve raised: [value]
+
+Decision-Making-Process
+Decision-making committee: [value]
+Last similar partnership & outcome: [value]
+Involvement of school leadership: [value]
+
+Implicated Pain
+Issues with current providers: [value]
+Who is impacted: [value]
+Consequence of not changing now: [value]
+
+Champion
+Name of Champion: [value]
+Qualify Champion: [value]
+Champion has influence: [Yes/No]
+Champion is excited about Zen: [Yes/No]
+Champion has vested interest: [Yes/No]
+
+Competition
+Current providers & PSL/PSA: [value]
+New providers being assessed: [value]
+"""
+
+        st.code(output, language="markdown")
+        st.success("MEDDICC notes generated! Copy and paste into your CRM.")
